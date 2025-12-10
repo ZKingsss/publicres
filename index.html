@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KICONECTOU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/typewriteScript.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="res/icons/favicon.png" sizes="512x512">
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+  </style>
+</head>
+<body class="text-gray-100 bg-gray-900">
+
+  <video autoplay loop muted playsinline id="bg-video">
+   <source src="res/videos/bg-loop.mp4" type="video/mp4">
+  </video>
+
+
+  <!-- NAVBAR -->
+  <header class="flex flex-col md:flex-row justify-between items-center p-4 md:p-6 bg-gray-950 shadow sticky top-0 z-50 shadow-xl">
+    <!-- Logo + texte -->
+    <div class="flex items-center space-x-3 mb-3 md:mb-0  typewriter">
+      <img src="res/icons/logo-detail-hd.png" alt="Logo KICONNECTOU" class="w-6 md:w-16">
+      <h1 class="text-xl md:text-2xl font-bold text-white">KICONECTOU</h1>
+    </div>
+
+    <!-- Menu -->
+    <nav class="flex space-x-4 md:space-x-6 text-md md:text-lg">
+      <a href="#services" class="text-gray-300 hover:text-orange-500 transition">Services</a>
+      <a href="#team" class="text-gray-300 hover:text-orange-500 transition">Équipe</a>
+      <a href="#contact" class="text-gray-300 hover:text-orange-500 transition">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="flex flex-col items-center justify-center text-center py-20 md:py-80 px-4 bg-gray-900 opacity-95 space-y-8">
+  <h2 class="text-3xl md:text-5xl font-bold text-white">Solutions Réseau & Cybersécurité</h2>
+
+  <h2 class="text-xl md:text-l text-white">
+    <a href="" class="typewrite block min-h-[6rem] flex items-center justify-center pointer-events-none transform-gpu will-change-transform" data-period="2000" data-type='[
+      "Nous rendons vos infrastructures prêtes pour l’avenir numérique.",
+      "Nous sécurisons vos infrastructures réseau contre toute menace.",
+      "Nous protégeons vos données et systèmes pour garantir votre sérénité.",
+      "Nous renforçons la sécurité de vos réseaux et de vos services critiques.",
+      "Nous assurons la continuité de vos opérations en toute sécurité.",
+      "Nous optimisons vos infrastructures pour plus de performance et de fiabilité.",
+      "Nous améliorons la vitesse et la stabilité de vos réseaux.",
+      "Nous simplifions vos systèmes pour que vous puissiez vous concentrer sur votre cœur de métier.",
+      "Nous connectons vos équipes et services de manière fluide et sécurisée."
+    ]'>
+      <span class="wrap"></span>
+    </a>
+  </h2>
+
+  <a href="#services" class="px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-lg shadow-lg font-semibold transition">Découvrir nos services</a>
+</section>
+
+
+  <!-- SERVICES -->
+  <section id="services" class="scroll-mt-20 py-16 bg-gray-950">
+    <h3 class="text-2xl md:text-3xl font-bold text-center mb-12 text-white">Nos Services</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto px-4 md:px-6">
+      <div class="p-6 bg-orange-600 rounded-xl shadow-lg hover:shadow-xl transition">
+        <h4 class="text-xl font-semibold mb-2 text-white">Infrastructure Réseau</h4>
+        <p class="text-gray-100">Installation et optimisation de réseaux d'entreprise performants.</p>
+      </div>
+      <div class="p-6 bg-orange-600 rounded-xl shadow-lg hover:shadow-xl transition">
+        <h4 class="text-xl font-semibold mb-2 text-white">Cybersécurité</h4>
+        <p class="text-gray-100">Audit sécurité, firewall et monitoring pour protéger vos données.</p>
+      </div>
+      <div class="p-6 bg-orange-600 rounded-xl shadow-lg hover:shadow-xl transition">
+        <h4 class="text-xl font-semibold mb-2 text-white">Maintenance & Support</h4>
+        <p class="text-gray-100">Supervision, dépannage et support technique 24/7.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉQUIPE -->
+  <section id="team" class="scroll-mt-20 py-16 bg-gray-800 opacity-95">
+
+
+
+
+
+    <h3 class="text-2xl md:text-3xl font-bold text-center mb-12 text-white">Notre Équipe</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 max-w-6xl mx-auto px-4 md:px-6">
+      <div class="p-6 bg-gray-900 rounded-xl shadow text-center">
+        <img src="res/images/michael-m.png" alt="Photo de Michael M." class="w-24 h-24 mx-auto rounded-full mb-4">
+        <h4 class="font-semibold text-white">Michael M.</h4>
+        <p class="text-gray-400">Commercial</p>
+      </div>
+      <div class="p-6 bg-gray-900 rounded-xl shadow text-center">
+        <img src="res/images/thomas-l.png" alt="Photo de Thomas L" class="w-24 h-24 mx-auto rounded-full mb-4">
+        <h4 class="font-semibold text-white">Thomas L.</h4>
+        <p class="text-gray-400">Le BOSS</p>
+      </div>
+      <div class="p-6 bg-gray-900 rounded-xl shadow text-center">
+        <img src="res/images/thomas-j.png" alt="Photo de Thomas J" class="w-24 h-24 mx-auto rounded-full mb-4">
+        <h4 class="font-semibold text-white">Thomas J.</h4>
+        <p class="text-gray-400">Service après-vente</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="scroll-mt-20 py-16 bg-gray-900">
+    <h3 class="text-2xl md:text-3xl font-bold text-center mb-12 text-white">Parlons de vos idées, nous les concrétisons avec vous.</h3>
+    <h3 class="text-xl font-semibold mb-2 text-center text-white h-10">Contactez-nous </h3>
+    <form id="contactForm" class="max-w-2xl mx-auto px-4 md:px-6 flex flex-col gap-4 bg-gray-800 p-6 rounded-xl shadow-lg">
+      <input type="text" id="name" placeholder="Nom" required class="p-3 rounded w-full bg-gray-700 text-white border border-gray-600" />
+      <input type="email" id="email" placeholder="Email" required class="p-3 rounded w-full bg-gray-700 text-white border border-gray-600" />
+      <textarea id="message" placeholder="Message" required class="p-3 rounded w-full bg-gray-700 text-white border border-gray-600" maxlength="10000" ></textarea>
+      <p class="text-white" id="maxStrPrompt">10000 caractères maximum (0/10000)</p>
+      <button type="submit" class="bg-orange-500 hover:bg-orange-600 text-white py-3 rounded font-semibold transition">Envoyer</button>
+      <h1 class="text-center text-white text-lg mt-4 hidden" id="successMsg">Votre message a bien été envoyé et sera traité dans les meilleurs délais.</h1>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="text-center p-6 bg-gray-950 border-t border-gray-700">
+    <a href="./login.html" class="text-gray-500">Connexion Administrateur</a><p class="text-gray-400">© 2025 KICONECTOU — Tous droits réservés.</p>
+  </footer>
+
+
+  <!-- Scripts -->
+  <script>
+    const maxFormStrValue = 10000;
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Contact form
+    const form = document.getElementById("contactForm");
+    const successMsg = document.getElementById("successMsg");
+
+    //Count max str
+    document.querySelector('#message').addEventListener('input', function (event) {
+      document.getElementById("maxStrPrompt").innerHTML = maxFormStrValue + " caractères maximum ( " + event.target.value.length + " / " + maxFormStrValue + " )";
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const res = await fetch("./api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: document.getElementById("name").value,
+          email: document.getElementById("email").value,
+          message: document.getElementById("message").value
+        })
+      });
+
+      if (res.ok && document.querySelector('#message').value.length <= maxFormStrValue) {
+        form.reset();
+        successMsg.classList.remove("hidden");
+        setTimeout(() => successMsg.classList.add("hidden"), 5000);
+      } else {
+        if(document.querySelector('#message').value.length > maxFormStrValue){
+          alert("Message trop long. nombre de caractères maximum autorisé : " + maxFormStrValue);
+        }else{
+          alert("Erreur lors de l'envoi du message.");
+        }
+      }
+    });
+  </script>
+
+
+
+  <style>
+    body {
+      background-image: url(res/images/bgp.jpg); /*BG image*/
+      background-size: cover;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+
+        .typewriter h1 {
+      overflow: hidden; /* Ensures the content is not revealed until the animation */
+      border-right: .15em solid #F07723; /* The typwriter cursor */
+      white-space: nowrap; /* Keeps the content on a single line */
+      margin: 0 auto; /* Gives that scrolling effect as the typing happens */
+      letter-spacing: .15em; /* Adjust as needed */
+      animation:
+        typing 1s steps(30, end),
+        blink-caret .75s step-end 5;
+    }
+
+    /* The typing effect */
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+
+    /* The typewriter cursor effect */
+    @keyframes blink-caret {
+      from, to { border-color: transparent; border-right : none; }
+      50% { border-right: .15em solid #F07723;}
+    }
+
+
+
+    #bg-video {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: -1; /* derrière tout */
+  pointer-events: none; /* impossible de cliquer dessus */
+}
+
+/* Le contenu reste par-dessus */
+.content {
+  position: relative;
+  z-index: 10;
+}
+  </style>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/png" href="res/icons/favicon.png" sizes="512x512">
+</head>
+<body class="bg-gray-900 text-white p-6">
+
+<h1 class="text-3xl font-bold mb-6">Admin - Messages</h1>
+<p>v1.2</p>
+
+
+<!-- Admin Bar -->
+  <header class="flex flex-col md:flex-row justify-between items-center p-4 md:p-6 sticky top-0 z-50">
+      <a href="./admin.html" class="bg-sky-600 hover:bg-sky-700 py-2 px-4 rounded mb-6">Rafraichir</a>
+      <button id="logout" class="bg-red-600 hover:bg-red-700 py-2 px-4 rounded mb-6">Déconnexion</button>
+  </header>
+
+<table class="w-full bg-gray-800 rounded-lg overflow-hidden">
+  <thead class="bg-orange-600">
+    <tr>
+      <th class="p-2 text-left">Nom</th>
+      <th class="p-2 text-left">Email</th>
+      <th class="p-2 text-left">Message</th>
+      <th class="p-2 text-left">Date</th>
+      <th class="p-2 text-left">Actions</th>
+
+    </tr>
+  </thead>
+  <tbody id="messagesTable"></tbody>
+</table>
+
+<script>
+  const token = localStorage.getItem("auth");
+  if (!token) window.location.href = "login.html";
+
+
+
+  document.getElementById("logout").addEventListener("click", async () => {
+    await fetch("./logout", { method: "POST", headers: { "Authorization": token } });
+    localStorage.removeItem("auth");
+    window.location.href = "login.html";
+  });
+
+  async function loadMessages() {
+    const res = await fetch("./api/admin/messages", {
+      headers: { "Authorization": token }
+    });
+    if (res.ok) {
+      const messages = await res.json();
+      const table = document.getElementById("messagesTable");
+      table.innerHTML = messages.map(m => `
+      <tr class="border-b border-gray-700">
+        <td class="p-2">${m.name}</td>
+        <td class="p-2"><a href="mailto:${m.email}" class="p-2 bg-green-600 hover:bg-green-700 py-1 px-2 rounded text-white">${m.email}</a></td>
+        <td class="p-2">${m.message}</td>
+        <td class="p-2 text-sm text-gray-400">${m.date}</td>
+        <td class="p-2">
+          <button class="bg-red-600 hover:bg-red-700 py-1 px-2 rounded text-white deleteBtn" data-id="${m.id}">
+            Supprimer
+          </button>
+        </td>
+      </tr>
+    `).join("");
+
+      document.querySelectorAll(".deleteBtn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const id = btn.getAttribute("data-id");
+        const res = await fetch(`./api/admin/messages/${id}`, {
+          method: "DELETE",
+          headers: { "Authorization": token }
+        });
+        if (res.ok) {
+          alert("Message supprimé !");
+          loadMessages(); // recharge le tableau
+        } else {
+          alert("Erreur lors de la suppression");
+        }
+      });
+    });
+    
+    } else {
+      alert("Erreur : non autorisé");
+      window.location.href = "login.html";
+    }
+  }
+
+  loadMessages();
+</script>
+
+</body>
+</html>
